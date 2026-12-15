@@ -6,6 +6,19 @@ This is the repository-level changelog. It summarizes recent releases across all
 
 ## Recent Releases
 
+### 2026-12-15
+
+**New — Dark Mode Toggle v2.0.0.** Rewritten as a real Squarespace 7.1 dark mode. The plugin measures the site's
+colour themes and moves every section, and the header, to the closest readable dark theme of the same palette
+(`mode=auto`). Other modes: `simple` (one dark theme), `custom` (map per theme), `flip` (inverted palette) and
+`colors` (v1 body colours). The toggle can sit in the header, replace a menu item named "Dark Mode", turn any
+`#dark-mode` / `#light-mode` / `#dark-mode-auto` link into a switch, add a row to the mobile menu, or float in a
+corner, in four styles (icon, switch, text, pill). Also: device setting by default, remembered choice, schedule,
+pages without dark mode, keyboard shortcut, dark logo swap, `dark:` / `light:` images, photo dimming, sections kept
+as designed, forced header link colours (`navLight` / `navDark`), theme-color meta, analytics events, editor and
+print handling, JS API and `anavo:darkmode` event. The license check moved to the shared `AnavoLicenseManager`.
+v1 snippets (`position`, `lightBg`, `darkBg`, ...) keep the v1 behaviour. See `dark-mode-toggle/README.md`.
+
 ### 2026-10-01
 
 **Fix — Image Tilt v1.2.0 and Section Snap v1.1.0 now use the shared license manager.**
