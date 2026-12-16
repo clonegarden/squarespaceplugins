@@ -3,57 +3,83 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dark Mode Toggle — Anavo Demo</title>
+  <title>Dark Mode Toggle v2 — Anavo Demo</title>
   <style>
+    /* A small copy of how Squarespace 7.1 defines colour themes: each theme sets the same variables. */
+    :root, [data-section-theme="white"] { --siteBackgroundColor:#fbf8f2; --paragraphMediumColor:#2b2622; --headingLargeColor:#1d1916; --navigationLinkColor:#2b2622; --primaryButtonBackgroundColor:#8a5a44; --primaryButtonTextColor:#fff; }
+    [data-section-theme="light"]      { --siteBackgroundColor:#efe6d8; --paragraphMediumColor:#2b2622; --headingLargeColor:#1d1916; --navigationLinkColor:#2b2622; --primaryButtonBackgroundColor:#8a5a44; --primaryButtonTextColor:#fff; }
+    [data-section-theme="bright"]     { --siteBackgroundColor:#d9b8a0; --paragraphMediumColor:#2b2622; --headingLargeColor:#1d1916; --navigationLinkColor:#2b2622; --primaryButtonBackgroundColor:#2b2622; --primaryButtonTextColor:#fff; }
+    [data-section-theme="dark"]       { --siteBackgroundColor:#3a2a24; --paragraphMediumColor:#efe6d8; --headingLargeColor:#fbf8f2; --navigationLinkColor:#efe6d8; --primaryButtonBackgroundColor:#d9b8a0; --primaryButtonTextColor:#1d1916; }
+    [data-section-theme="black"]      { --siteBackgroundColor:#16110f; --paragraphMediumColor:#efe6d8; --headingLargeColor:#fbf8f2; --navigationLinkColor:#efe6d8; --primaryButtonBackgroundColor:#d9b8a0; --primaryButtonTextColor:#1d1916; }
+
     *{margin:0;padding:0;box-sizing:border-box}
-    html,body{width:100%;min-height:100vh;font-family:system-ui,sans-serif;transition:background 0.4s,color 0.4s}
-    .page{max-width:800px;margin:0 auto;padding:100px 40px}
-    .eyebrow{font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#00d4ff;margin-bottom:16px}
-    h1{font-size:clamp(32px,5vw,56px);font-weight:200;letter-spacing:-0.02em;margin-bottom:24px;line-height:1.1}
-    .sub{font-size:16px;opacity:0.5;max-width:480px;line-height:1.7;margin-bottom:48px}
-    .card{border:1px solid;border-radius:12px;padding:32px;margin-bottom:24px;transition:border-color 0.4s,background 0.4s}
-    body:not([data-anavo-dark]) .card{border-color:rgba(0,0,0,0.12);background:rgba(0,0,0,0.03)}
-    body[data-anavo-dark] .card{border-color:rgba(255,255,255,0.08);background:rgba(255,255,255,0.04)}
-    .card h2{font-size:20px;font-weight:600;margin-bottom:10px}
-    .card p{font-size:14px;opacity:0.55;line-height:1.7}
-    .badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:0.08em;background:#00d4ff22;color:#00d4ff;margin-bottom:32px}
-    .hint{font-size:12px;opacity:0.3;margin-top:48px}
+    body{font-family:Georgia,serif;background:var(--siteBackgroundColor);color:var(--paragraphMediumColor)}
+    [data-section-theme]{background:var(--siteBackgroundColor);color:var(--paragraphMediumColor)}
+    #header{position:sticky;top:0;z-index:10}
+    .header-display-desktop{display:flex;align-items:center;justify-content:space-between;padding:18px 32px;font-family:system-ui,sans-serif;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+    .header-nav-list{display:flex;gap:24px}
+    .header-nav-item>a,.header-actions a{color:var(--navigationLinkColor);text-decoration:none}
+    .header-title{font-size:20px;letter-spacing:.2em}
+    .header-actions{display:flex;align-items:center;gap:18px}
+    .header-display-mobile{display:none}
+    section{padding:90px 32px}
+    .wrap{max-width:760px;margin:0 auto}
+    h1,h2{color:var(--headingLargeColor);font-weight:400;margin-bottom:16px}
+    h1{font-size:clamp(34px,5vw,56px)} h2{font-size:28px}
+    p{line-height:1.7;max-width:560px;margin-bottom:22px}
+    .btn{display:inline-block;padding:12px 22px;background:var(--primaryButtonBackgroundColor);color:var(--primaryButtonTextColor);text-decoration:none;font-family:system-ui,sans-serif;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+    code{font-size:13px}
   </style>
 </head>
 <body>
-  <div class="page">
-    <div class="eyebrow">Anavo Plugin Demo</div>
-    <span class="badge">Persistent via localStorage</span>
-    <h1>Dark Mode Toggle</h1>
-    <p class="sub">A floating button injects a sun/moon toggle that persists the user's preference and also respects their OS setting on first visit.</p>
+  <header id="header" data-section-theme="white">
+    <div class="header-display-desktop">
+      <nav class="header-nav-list">
+        <div class="header-nav-item"><a href="#shop">Shop</a></div>
+        <div class="header-nav-item"><a href="#about">About</a></div>
+      </nav>
+      <div class="header-title">Atelier</div>
+      <div class="header-actions"><a href="#cart">Cart (0)</a></div>
+    </div>
+  </header>
 
-    <div class="card">
-      <h2>No dependencies</h2>
-      <p>Pure JS. Works with any Squarespace template. Toggle position is configurable: bottom-right, bottom-left, top-right, top-left.</p>
-    </div>
-    <div class="card">
-      <h2>CSS variable aware</h2>
-      <p>The plugin sets custom CSS variables on body. Your Squarespace CSS can reference them for further theming beyond just background and text.</p>
-    </div>
-    <div class="card">
-      <h2>OS preference detection</h2>
-      <p>On first visit, if no localStorage key is set, the plugin checks <code>prefers-color-scheme</code> and applies dark mode automatically if the user's OS is in dark mode.</p>
-    </div>
-
-    <p class="hint">Look for the toggle button in the bottom-right corner</p>
-  </div>
+  <main id="page">
+    <section data-section-theme="white">
+      <div class="wrap">
+        <h1>Dark Mode Toggle v2</h1>
+        <p>Each section of this page uses a Squarespace colour theme. In dark mode the plugin reads the palette and moves every section to the closest readable dark theme, so headings and buttons keep their contrast.</p>
+        <a class="btn" href="#dark-mode">This button is a toggle (#dark-mode)</a>
+      </div>
+    </section>
+    <section data-section-theme="light">
+      <div class="wrap">
+        <h2>Light theme section</h2>
+        <p>Try the URL parameters on this page, for example <code>?style=pill&amp;floating=true</code>, <code>?style=switch</code>, <code>?mode=simple&amp;darkTheme=dark</code> or <code>?mode=flip</code>.</p>
+      </div>
+    </section>
+    <section data-section-theme="bright">
+      <div class="wrap">
+        <h2>Bright theme section</h2>
+        <p>Links to <code>#light-mode</code> and <code>#dark-mode-auto</code> work as well: <a href="#light-mode">light</a> · <a href="#dark-mode-auto">follow my device</a>.</p>
+      </div>
+    </section>
+    <section data-section-theme="black" id="keep-showcase">
+      <div class="wrap">
+        <h2>Already dark</h2>
+        <p>Dark sections stay as designed. This one also has an anchor starting with "keep", so it is never changed.</p>
+      </div>
+    </section>
+  </main>
 
   <script>
   (function(){
     var p = new URLSearchParams(location.search);
     var u = new URL('../../dark-mode-toggle/dark-mode-toggle.js', location.href);
     u.searchParams.set('domain', 'anavo.tech');
-    var PX_PARAMS = { size:1 };
-    var addPx = function(v){ return /px$|%$|em$|rem$|vw$/.test(v) ? v : v + 'px'; };
-    p.forEach(function(val, key){ if (PX_PARAMS[key]) val = addPx(val); u.searchParams.set(key, val); });
+    p.forEach(function(val, key){ u.searchParams.set(key, val); });
     var s = document.createElement('script');
     s.src = u.toString();
-    document.body.appendChild(s);
+    document.head.appendChild(s);
   })();
   </script>
 </body>
